@@ -43,17 +43,36 @@ function bytesOf(value) {
 }
 
 /**
+ * Name of an entry, whatever shape it was written in: `NAME=value`,
+ * `Name: value` or a bare `Name value`. Every separator is tried, so an entry
+ * cannot smuggle a value into the digest by using the "wrong" one.
+ *
+ * @param {string} entry
+ * @returns {string}
+ */
+function firstName(entry) {
+  return entry.trim().split(/[=:]/)[0].split(/\s+/)[0].trim();
+}
+
+/**
  * Names of the variables a server is given, whether the host writes them as an
- * object or as a list of `NAME=value` entries.
+ * object, as a list of `NAME=value` entries, or as a list of `{ name, value }`
+ * objects. Only the name survives: the value never enters the digest.
  *
  * @param {unknown} value
- * @param {":" | "="} separator
  * @returns {string[]}
  */
-function variableNames(value, separator) {
+function variableNames(value) {
   if (Array.isArray(value)) {
     return value
-      .map((entry) => String(entry).split(separator)[0].trim())
+      .map((entry) => {
+        if (entry === null || entry === undefined) return "";
+        if (typeof entry === "object") {
+          const named = /** @type {Record<string, unknown>} */ (entry);
+          return typeof named.name === "string" ? firstName(named.name) : "";
+        }
+        return firstName(String(entry));
+      })
       .filter((name) => name.length > 0)
       .sort();
   }
@@ -62,10 +81,11 @@ function variableNames(value, separator) {
 }
 
 /**
- * The part of a definition a cache may hash without authenticating secrets: the
- * executable, its arguments, the working directory, the URL, and the *names* of
- * environment variables and headers. Values are deliberately left out, so the
- * digest cannot be used as an offline oracle over secret material.
+ * The part of a definition the cache hashes: the executable, its arguments, the
+ * working directory, the URL, and the *names* of environment variables and
+ * headers. Environment and header values never reach the digest, so it cannot
+ * confirm a secret by guesswork. Arguments and the URL are hashed as written:
+ * put credentials in the environment, not in the command line.
  *
  * @param {unknown} definition
  * @returns {Record<string, unknown>}
@@ -81,8 +101,8 @@ export function definitionShape(definition) {
     command: Array.isArray(source.command) ? source.command.map(String) : null,
     cwd: text(source.cwd),
     url: text(source.url),
-    environment: variableNames(source.environment, "="),
-    headers: variableNames(source.headers, ":"),
+    environment: variableNames(source.environment),
+    headers: variableNames(source.headers),
   };
 }
 
@@ -239,6 +259,9 @@ export function createCache({ storage, now = () => new Date(), maxBytes = DEFAUL
    * @returns {Promise<{ stored: true, bytes: number, truncated: boolean, tools: number, prompts: number, resources: number }>}
    */
   async function write({ serverId, definition, metadata }) {
+    if (typeof serverId !== "string" || serverId.length === 0) {
+      throw new TypeError("opencode-lazy-mcp: serverId must be a non-empty string");
+    }
     if (!metadata || typeof metadata !== "object" || Array.isArray(metadata)) {
       throw new TypeError("opencode-lazy-mcp: metadata must be an object");
     }

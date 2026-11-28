@@ -4,12 +4,13 @@
 
 | Line | Support |
 | --- | --- |
-| Repository scaffold | Documentation reports only; no executable software |
+| `main` | Reference code: the metadata cache and the host adapter, no lifecycle yet |
 | Software releases | None published or supported |
 
-This repository does not yet implement a plugin, start processes or install dependencies. The
-planned design starts and stops MCP server processes that the user has configured; until it exists
-and is tested, no part of it is a security boundary.
+The code on `main` is not a supported release. It reads and writes metadata through
+`ctx.storage`; it does not start or stop processes yet. The planned lifecycle will start MCP
+servers that the user has already configured, and that part, once written, is the security boundary
+that matters here.
 
 ## Reporting
 

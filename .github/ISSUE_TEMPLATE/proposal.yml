@@ -3,7 +3,7 @@ description: Discuss a user need before implementation begins.
 body:
   - type: markdown
     attributes:
-      value: "This scaffold has no supported runtime version. Proposals do not establish compatibility. Read [SECURITY.md](https://github.com/Yivas/opencode-lazy-mcp/blob/main/SECURITY.md) before reporting sensitive details."
+      value: "No release is supported yet, and only OpenCode 2.4.2 has been tested. Proposals do not establish compatibility. Read [SECURITY.md](https://github.com/Yivas/opencode-lazy-mcp/blob/main/SECURITY.md) before reporting sensitive details."
   - type: textarea
     id: need
     attributes:

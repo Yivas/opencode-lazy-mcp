@@ -296,7 +296,7 @@ test("skipping malformed items counts as data loss", async () => {
 test("write refuses a server id it could never read back", async () => {
   const cache = createCache({ storage: createMemoryStorage() });
   const bad = /** @type {any} */ ({ serverId: 7, definition, metadata });
-  await assert.rejects(() => cache.write(bad), /refusing to store a malformed snapshot/);
+  await assert.rejects(() => cache.write(bad), /serverId must be a non-empty string/);
 });
 
 test("list tolerates a host that returns junk entries", async () => {

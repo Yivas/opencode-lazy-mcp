@@ -1,9 +1,9 @@
 name: Documentation problem
-description: Report an incorrect statement or broken link in the scaffold.
+description: Report an incorrect statement, a stale status or a broken link in the documentation.
 body:
   - type: markdown
     attributes:
-      value: "There is no installable software yet. Do not post credentials, private paths, prompts, logs or real MCP server configuration. For sensitive findings, read [SECURITY.md](https://github.com/Yivas/opencode-lazy-mcp/blob/main/SECURITY.md)."
+      value: "There is no installable release yet, and no supported OpenCode version beyond the one tested. Do not post credentials, private paths, prompts, logs or real MCP server configuration. For sensitive findings, read [SECURITY.md](https://github.com/Yivas/opencode-lazy-mcp/blob/main/SECURITY.md)."
   - type: input
     id: location
     attributes:

@@ -1,11 +1,13 @@
 ## Change and reason
 
-Explain the documentation correction or link the scoped proposal discussed before implementation.
+Explain the change: a documentation correction, a fix, or the scoped proposal discussed in an issue
+before implementation.
 
 ## Verification
 
 List checks actually run, links checked, and any compatibility or behavior that remains untested.
-This scaffold has no build or test commands.
+`npm run check` runs Biome, `tsc --noEmit` and the `node:test` suite; say if you ran something else
+or ran nothing.
 
 ## Submission checks
 
