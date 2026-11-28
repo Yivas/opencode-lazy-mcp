@@ -1,0 +1,48 @@
+{
+  "name": "opencode-lazy-mcp",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Lazy lifecycle for local MCP servers in OpenCode",
+  "type": "module",
+  "main": "index.mjs",
+  "exports": {
+    ".": "./index.mjs"
+  },
+  "files": [
+    "index.mjs",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "check": "npm run lint && npm run types && npm run test",
+    "lint": "biome check .",
+    "types": "tsc --noEmit",
+    "test": "node --test test/"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.3.4",
+    "typescript": "5.9.3",
+    "@types/node": "24.10.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Yivas/opencode-lazy-mcp.git"
+  },
+  "homepage": "https://github.com/Yivas/opencode-lazy-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/Yivas/opencode-lazy-mcp/issues"
+  },
+  "author": "Yivas",
+  "keywords": [
+    "opencode",
+    "mcp",
+    "plugin",
+    "lazy",
+    "lifecycle"
+  ],
+  "license": "MIT"
+}
