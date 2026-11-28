@@ -6,10 +6,12 @@ knows a server's tools before it runs.
 **Early work in progress.** Feasibility was checked against OpenCode 2.4.2: a plugin can keep a server
 declared as disabled and switch it on at runtime, and the model sees its tools on the next request.
 What exists today is the metadata cache (`src/cache.mjs`), the thin adapter to the host storage
-(`src/host.mjs`) and the plugin entry (`index.mjs`), which builds the cache when OpenCode loads it and
-does nothing visible yet. There is no lifecycle, no installable package and no release yet, and no supported
-OpenCode version beyond the one tested. The cache stores its snapshots in the host's `ctx.storage`,
-which is undocumented and may change between OpenCode releases.
+(`src/host.mjs`), the one-shot enumeration that asks a server for its tools (`src/enumerate.mjs`) and
+the plugin entry (`index.mjs`), which builds the cache when OpenCode loads it and does nothing visible
+yet. The enumeration is not wired to the cache and the lifecycle does not exist, so there is no
+installable package and no release, and no supported OpenCode version beyond the one tested. The
+cache stores its snapshots in the host's `ctx.storage`, which is undocumented and may change between
+OpenCode releases.
 
 ## What it is meant to do
 
